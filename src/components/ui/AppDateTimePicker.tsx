@@ -154,21 +154,6 @@ const AppDateTimePicker = ({
 
   return (
     <>
-      {/* <AppCard style={styles.container}>
-        <AppText variant="body" style={{ flex: 1 }}>
-          {dateToDisplay}
-        </AppText>
-        <Pressable onPress={handleOpenPicker}>
-          <CalendarPlusIcon size={22} />
-        </Pressable>
-        {clearDateHandler && currDate && (
-          <Pressable onPress={clearDate} style={{}}>
-            <AppDivider orientation="vertical" rounded />
-            <CalendarXIcon size={22} />
-          </Pressable>
-        )}
-      </AppCard> */}
-
       <AppCard style={styles.container}>
         <AppText variant="body" style={styles.dateText}>
           {dateToDisplay}
@@ -182,7 +167,7 @@ const AppDateTimePicker = ({
           <>
             <AppDivider orientation="vertical" rounded />
             <Pressable onPress={clearDate} style={styles.iconButton} hitSlop={4}>
-              <CalendarXIcon size={22} />
+              <CalendarXIcon size={22} color={colors.statusError} />
             </Pressable>
           </>
         )}
@@ -220,14 +205,6 @@ const AppDateTimePicker = ({
 };
 
 const styles = StyleSheet.create({
-  // container: {
-  //   flexDirection: 'row',
-  //   alignItems: 'center',
-  //   alignSelf: 'auto',
-  //   flexShrink: 1,
-  //   gap: 10,
-  //   padding: 10,
-  // },
   container: {
     flexDirection: 'row',
     alignItems: 'center',
