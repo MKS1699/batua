@@ -282,135 +282,147 @@ const CreateTransaction = () => {
   return (
     <ScreenContainer padding={0}>
       <ScreenHeader title="New Transaction" />
-      <View style={styles.form}>
-        {/* transaction type selection */}
-        <View style={{ gap: 10 }}>
-          {transaction?.transactionType && (
-            <TransactionTypeSelection
-              onPressHandler={handleTransactionTypes}
-              transactionType={transaction?.transactionType}
-            />
-          )}
-        </View>
-        {/* inputs */}
-        <View style={{ width: '100%' }}>
-          <AppInput
-            label="Title"
-            placeholder="Transaction Title"
-            keyboardType="default"
-            onChangeText={(value) => handleInput(InputTypesEnum.title, value)}
-            onBlur={() => handleInputBlur(InputTypesEnum.title)}
-            value={transaction?.title ?? ''}
-            error={
-              touchedFields?.title
-                ? (validateInput(transaction?.title ?? '', transactionTextValidators.title ?? []) ??
-                  undefined)
-                : undefined
-            }
-            maxLength={TRANSACTION_TITLE_MAX_LENGTH}
-            autoGrow
-            maxAutoGrowHeight={60}
-          />
-          <AppInput
-            label="Description"
-            placeholder="Transaction description if any"
-            keyboardType="default"
-            onChangeText={(value) => handleInput(InputTypesEnum.description, value)}
-            onBlur={() => handleInputBlur(InputTypesEnum.description)}
-            value={transaction?.description ?? ''}
-            error={
-              touchedFields?.description
-                ? (validateInput(
-                    transaction?.description ?? '',
-                    transactionTextValidators.description ?? []
-                  ) ?? undefined)
-                : undefined
-            }
-            maxLength={TRANSACTION_DESCRIPTION_MAX_LENGTH}
-            autoGrow
-          />
-          <AppInput
-            label="Amount"
-            placeholder={
-              transaction?.transactionType === TransactionType.expense
-                ? 'How much did it cost?'
-                : 'How much did you earn?'
-            }
-            keyboardType="decimal-pad"
-            onChangeText={(value) => handleInput(InputTypesEnum.amount, value)}
-            onBlur={() => handleInputBlur(InputTypesEnum.amount)}
-            value={amountInput}
-            error={
-              touchedFields?.amount
-                ? (validateInput(amountInput ?? '', transactionTextValidators.amount ?? []) ??
-                  undefined)
-                : undefined
-            }
-          />
-        </View>
-        {/* editable fields */}
-        <View style={styles.datePickerContainer}>
-          {transaction?.transactionDate && (
-            <AppDateTimePicker
-              date={transaction.transactionDate}
-              dateHandler={handleTransactionDate}
-              maxDateLimit={new Date()}
-              clearDateHandler={clearTransactionDate}
-            />
-          )}
-        </View>
-        <View style={styles.curPayDate}>
-          {transaction?.originalCurrency && (
-            <AppCurrencySelection
-              currency={transaction.originalCurrency}
-              currencyHandler={handleCurrency}
-            />
-          )}
+      <View style={styles.content}>
+        <ScreenContainer scroll="vertical" padding={0}>
+          <View style={styles.form}>
+            {/* transaction type selection */}
+            <View style={{ gap: 10 }}>
+              {transaction?.transactionType && (
+                <TransactionTypeSelection
+                  onPressHandler={handleTransactionTypes}
+                  transactionType={transaction?.transactionType}
+                />
+              )}
+            </View>
+            {/* inputs */}
+            <View style={{ width: '100%' }}>
+              <AppInput
+                label="Title"
+                placeholder="Transaction Title"
+                keyboardType="default"
+                onChangeText={(value) => handleInput(InputTypesEnum.title, value)}
+                onBlur={() => handleInputBlur(InputTypesEnum.title)}
+                value={transaction?.title ?? ''}
+                error={
+                  touchedFields?.title
+                    ? (validateInput(
+                        transaction?.title ?? '',
+                        transactionTextValidators.title ?? []
+                      ) ?? undefined)
+                    : undefined
+                }
+                maxLength={TRANSACTION_TITLE_MAX_LENGTH}
+                autoGrow
+                maxAutoGrowHeight={60}
+                enableClearing
+              />
+              <AppInput
+                label="Description"
+                placeholder="Transaction description if any"
+                keyboardType="default"
+                onChangeText={(value) => handleInput(InputTypesEnum.description, value)}
+                onBlur={() => handleInputBlur(InputTypesEnum.description)}
+                value={transaction?.description ?? ''}
+                error={
+                  touchedFields?.description
+                    ? (validateInput(
+                        transaction?.description ?? '',
+                        transactionTextValidators.description ?? []
+                      ) ?? undefined)
+                    : undefined
+                }
+                maxLength={TRANSACTION_DESCRIPTION_MAX_LENGTH}
+                autoGrow
+                enableClearing
+              />
+              <AppInput
+                label="Amount"
+                placeholder={
+                  transaction?.transactionType === TransactionType.expense
+                    ? 'How much did it cost?'
+                    : 'How much did you earn?'
+                }
+                keyboardType="decimal-pad"
+                onChangeText={(value) => handleInput(InputTypesEnum.amount, value)}
+                onBlur={() => handleInputBlur(InputTypesEnum.amount)}
+                value={amountInput}
+                error={
+                  touchedFields?.amount
+                    ? (validateInput(amountInput ?? '', transactionTextValidators.amount ?? []) ??
+                      undefined)
+                    : undefined
+                }
+                enableClearing
+              />
+            </View>
+            {/* editable fields */}
+            <View style={styles.datePickerContainer}>
+              {transaction?.transactionDate && (
+                <AppDateTimePicker
+                  date={transaction.transactionDate}
+                  dateHandler={handleTransactionDate}
+                  maxDateLimit={new Date()}
+                  clearDateHandler={clearTransactionDate}
+                />
+              )}
+            </View>
+            <View style={styles.curPayDate}>
+              {transaction?.originalCurrency && (
+                <AppCurrencySelection
+                  currency={transaction.originalCurrency}
+                  currencyHandler={handleCurrency}
+                />
+              )}
 
-          {transaction?.paymentMethod && (
-            <TransactionPaymentMethod
-              paymentHandler={handlePayment}
-              paymentMethod={transaction.paymentMethod}
-            />
+              {transaction?.paymentMethod && (
+                <TransactionPaymentMethod
+                  paymentHandler={handlePayment}
+                  paymentMethod={transaction.paymentMethod}
+                />
+              )}
+            </View>
+          </View>
+          {/* errors if any for field errors other than inputs */}
+          {errorCards.length > 0 && (
+            <ScrollView style={styles.errors}>
+              {errorCards?.map((cards) => (
+                <AppErrorCard label={cards.title} messages={cards.messages} key={cards.title} />
+              ))}
+            </ScrollView>
           )}
+        </ScreenContainer>
+        {/* buttons */}
+        <View style={styles.buttons}>
+          {/* cancel or Go Back button */}
+          <AppButton
+            label={!isCreateDisabled ? 'Cancel Transaction' : 'Go Back'}
+            icon={
+              !isCreateDisabled ? (
+                <ReceiptXIcon weight="regular" />
+              ) : (
+                <CaretLeftIcon weight="regular" />
+              )
+            }
+            style={!isCreateDisabled ? styles.cancelTransaction : styles.goBack}
+            onPress={() => router.back()}
+          />
+          {/* create transaction button */}
+          <AppButton
+            label="Create Transaction"
+            icon={<ReceiptIcon weight="regular" />}
+            disabled={isCreateDisabled}
+            onPress={handleCreateTransaction}
+          />
         </View>
-      </View>
-      {/* errors if any for field errors other than inputs */}
-      {errorCards.length > 0 && (
-        <ScrollView style={styles.errors}>
-          {errorCards?.map((cards) => (
-            <AppErrorCard label={cards.title} messages={cards.messages} key={cards.title} />
-          ))}
-        </ScrollView>
-      )}
-      {/* buttons */}
-      <View style={styles.buttons}>
-        {/* cancel or Go Back button */}
-        <AppButton
-          label={!isCreateDisabled ? 'Cancel Transaction' : 'Go Back'}
-          icon={
-            !isCreateDisabled ? (
-              <ReceiptXIcon weight="regular" />
-            ) : (
-              <CaretLeftIcon weight="regular" />
-            )
-          }
-          style={!isCreateDisabled ? styles.cancelTransaction : styles.goBack}
-          onPress={() => router.back()}
-        />
-        {/* create transaction button */}
-        <AppButton
-          label="Create Transaction"
-          icon={<ReceiptIcon weight="regular" />}
-          disabled={isCreateDisabled}
-          onPress={handleCreateTransaction}
-        />
       </View>
     </ScreenContainer>
   );
 };
 
 const styles = StyleSheet.create({
+  content: {
+    flex: 1,
+  },
   form: {
     flex: 1,
     gap: 10,
