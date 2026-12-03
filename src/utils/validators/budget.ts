@@ -5,7 +5,7 @@ import {
   InputValidator,
   isValidDate,
   maxLength,
-  positiveAmount,
+  optionalPositiveAmount,
   requiredText,
 } from './common';
 
@@ -23,7 +23,7 @@ export const budgetTextValidators: Partial<
   name: [requiredText, maxLength(BUDGET_NAME_MAX_LENGTH)],
   ownerId: [requiredText],
   updatedAt: [isValidDate],
-  limitAmount: [positiveAmount],
+  limitAmount: [optionalPositiveAmount],
 };
 
 export const currencyValidators: InputValidator<BUDGET_SELECT['currency']>[] = [currencyValidator];

@@ -29,6 +29,12 @@ export const positiveAmount: InputValidator<string> = (value) => {
   return null;
 };
 
+export const optionalPositiveAmount: InputValidator<string> = (value) => {
+  if (!value.trim()) return null;
+
+  return positiveAmount(value);
+};
+
 export const isValidDate: InputValidator<string> = (value) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) {
