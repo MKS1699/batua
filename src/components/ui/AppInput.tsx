@@ -1,6 +1,16 @@
 import { colors, fonts } from '@/theme';
+import { iconSize } from '@/utils/utils';
+import { XCircleIcon } from 'phosphor-react-native';
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputProps,
+  type ViewStyle,
+} from 'react-native';
+import AppDivider from './AppDivider';
 import AppText from './AppText';
 
 type InputIconPosition = 'start' | 'end' | 'beforeLabel' | 'afterLabel';
@@ -15,6 +25,8 @@ interface AppInputProps extends TextInputProps {
   autoGrow?: boolean;
   minAutoGrowHeight?: number;
   maxAutoGrowHeight?: number;
+
+  enableClearing?: boolean;
 }
 
 // TODO: Verify multiline newline preservation across the transaction flow.
@@ -38,6 +50,7 @@ export default function AppInput({
   onContentSizeChange,
   multiline,
   scrollEnabled,
+  enableClearing,
   ...props
 }: AppInputProps) {
   const isLabelIcon = iconPosition === 'beforeLabel' || iconPosition === 'afterLabel';
@@ -103,6 +116,21 @@ export default function AppInput({
         />
 
         {iconPosition === 'end' && icon}
+
+        {enableClearing && characterCount > 0 && (
+          <>
+            {iconPosition === 'end' && <AppDivider orientation="vertical" rounded />}
+            <Pressable
+              onPress={() => props.onChangeText?.('')}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={`Clear ${label}`}
+              style={styles.clearButton}
+            >
+              <XCircleIcon size={iconSize('body')} />
+            </Pressable>
+          </>
+        )}
       </View>
 
       {error ? (
@@ -158,5 +186,10 @@ const styles = StyleSheet.create({
   error: {
     marginTop: 6,
     color: colors.statusError,
+  },
+  clearButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 8,
   },
 });
