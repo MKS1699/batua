@@ -116,6 +116,9 @@ const budgetSlice = createSlice({
   initialState,
   reducers: {
     resetBudgetSliceState: () => ({ ...initialState, budgets: [] }),
+    resetCurrentBudget: (state) => {
+      state.currentBudget = null;
+    },
     // Selection only; persistent changes go through the update thunk.
     setCurrentBudget: (state, action: PayloadAction<BudgetRow | null>) => {
       state.currentBudget = action.payload;
@@ -229,7 +232,7 @@ const budgetSlice = createSlice({
 
 export default budgetSlice.reducer;
 
-export const { resetBudgetSliceState, setCurrentBudget } = budgetSlice.actions;
+export const { resetBudgetSliceState, resetCurrentBudget, setCurrentBudget } = budgetSlice.actions;
 
 // getters
 export const getBudget = (state: RootState) => state.budgetReducer.currentBudget;

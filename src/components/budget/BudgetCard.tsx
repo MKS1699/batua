@@ -3,7 +3,7 @@ import { getTransactionsByBudgetId, TRANSACTION_SELECT } from '@/db/transactions
 import { colors } from '@/theme';
 import { ArrowsOutSimpleIcon, PlusCircleIcon, StarIcon } from 'phosphor-react-native';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { AppButton, AppCard } from '../ui';
 import BudgetCardHeader from './BudgetCardHeader';
 import BudgetCompactSummary from './BudgetCompactSummary';
@@ -50,43 +50,47 @@ const BudgetCard = ({
   }, [budgetId]);
 
   return (
-    <AppCard style={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.budgetInfo}>
-          <BudgetCardHeader name={budget.name} description={budget.description} />
-        </View>
-        {isDefault && (
-          <View style={styles.defaultIcon}>
-            <StarIcon size={18} color={colors.accentYellow} weight="fill" />
+    <Pressable onPress={() => onPress?.(budgetId)}>
+      <AppCard style={styles.container}>
+        <View style={styles.header}>
+          <View style={styles.budgetInfo}>
+            <BudgetCardHeader name={budget.name} description={budget.description} />
           </View>
-        )}
-        <View style={styles.expandIconWrapper}>
-          <ArrowsOutSimpleIcon size={18} color={colors.textSecondary} weight="regular" />
+          {isDefault && (
+            <View style={styles.defaultIcon}>
+              <StarIcon size={18} color={colors.accentYellow} weight="fill" />
+            </View>
+          )}
+          <View style={styles.expandIconWrapper}>
+            <ArrowsOutSimpleIcon size={18} color={colors.textSecondary} weight="regular" />
+          </View>
         </View>
-      </View>
 
-      {/* Budget with a spending limit */}
-      {budget.limitAmount != null && (
-        <BudgetLimitSummary
-          limitAmount={Number(budget.limitAmount)}
-          expense={expense}
-          currency={budget.currency}
+        {/* Budget with a spending limit */}
+        {budget.limitAmount != null && (
+          <BudgetLimitSummary
+            limitAmount={Number(budget.limitAmount)}
+            expense={expense}
+            currency={budget.currency}
+          />
+        )}
+
+        {/* Budget without a spending limit */}
+        {!budget.limitAmount && (
+          <BudgetCompactSummary expense={expense} currency={budget.currency} />
+        )}
+
+        {/* latest 2 budget transactions if any  */}
+        <BudgetExpenseDisplay style={{ marginBottom: 10 }} transactions={latestTransactions} />
+
+        {/* Add transaction action */}
+        <AppButton
+          label="Add Transaction"
+          icon={<PlusCircleIcon />}
+          onPress={() => onAddTransaction(budgetId)}
         />
-      )}
-
-      {/* Budget without a spending limit */}
-      {!budget.limitAmount && <BudgetCompactSummary expense={expense} currency={budget.currency} />}
-
-      {/* latest 2 budget transactions if any  */}
-      <BudgetExpenseDisplay style={{ marginBottom: 10 }} transactions={latestTransactions} />
-
-      {/* Add transaction action */}
-      <AppButton
-        label="Add Transaction"
-        icon={<PlusCircleIcon />}
-        onPress={() => onAddTransaction(budget.id)}
-      />
-    </AppCard>
+      </AppCard>
+    </Pressable>
   );
 };
 
