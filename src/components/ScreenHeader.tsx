@@ -57,8 +57,6 @@ const ScreenHeader = ({
           accessibilityRole="button"
           accessibilityLabel="Go back"
           style={{
-            position: 'absolute',
-            left: 16,
             height: 48,
             justifyContent: 'center',
           }}
