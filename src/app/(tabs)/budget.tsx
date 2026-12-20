@@ -82,9 +82,7 @@ const Budget = () => {
   function displayBudget(budgetId: BUDGET_SELECT['id']) {
     try {
       router.push({
-        // pathname: '/(tabs)/display',
-        pathname: '/budget/[budgetId]/(tabs)',
-        // pathname: '/budget/(tabs)/[budgetId]',
+        pathname: '/budget/[budgetId]/(tabs)/budgetOverview',
         params: { budgetId },
       });
       // console.log(budgetId);
