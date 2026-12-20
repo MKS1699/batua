@@ -48,6 +48,7 @@ const ScreenHeader = ({
         borderColor: colors.borderStrong,
         borderLeftWidth: 0,
         borderRightWidth: 0,
+        paddingHorizontal: 10,
       }}
     >
       {showBack && (
