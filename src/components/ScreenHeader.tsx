@@ -2,7 +2,7 @@ import { colors } from '@/theme';
 import { useRouter } from 'expo-router';
 import { CaretLeftIcon } from 'phosphor-react-native';
 import { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, TextStyle, View } from 'react-native';
 import { AppText } from './ui';
 
 interface ScreenHeaderProps {
@@ -13,6 +13,7 @@ interface ScreenHeaderProps {
   iconPosition?: 'start' | 'end';
   icon?: ReactNode;
   iconAction?: () => void;
+  titleAlign?: TextStyle['textAlign'];
 }
 
 const ScreenHeader = ({
@@ -23,6 +24,7 @@ const ScreenHeader = ({
   iconAction,
   iconPosition = 'start',
   showIcon = false,
+  titleAlign,
 }: ScreenHeaderProps) => {
   const router = useRouter();
   const handleBack = () => {
@@ -75,7 +77,7 @@ const ScreenHeader = ({
         variant="screenHeading"
         style={{
           color: colors.textPrimary,
-          textAlign: 'left',
+          textAlign: titleAlign ?? 'left',
           flex: 1,
         }}
         numberOfLines={1}

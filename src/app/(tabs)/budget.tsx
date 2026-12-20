@@ -16,7 +16,7 @@ import { StyleSheet, View } from 'react-native';
 // transactions from SQLite and displays them correctly.
 
 // TODO: Implement the Create Budget screen and connect the
-// Create Budget button to its route.
+// Create Budget button to its route. --done
 
 // TODO: Verify budget card navigation and implement the
 // budget-specific overview route if it is not already complete.
@@ -26,7 +26,7 @@ import { StyleSheet, View } from 'react-native';
 // transaction list.
 
 // TODO: Add an Add Transaction action to the budget overview,
-// passing the selected budget ID to the creation screen.
+// passing the selected budget ID to the creation screen. --done
 
 // TODO: Implement budget editing and deletion actions on the
 // overview screen, including delete confirmation.
@@ -78,12 +78,29 @@ const Budget = () => {
     }
   }
 
+  // display a budget using budget card
+  function displayBudget(budgetId: BUDGET_SELECT['id']) {
+    try {
+      router.push({
+        // pathname: '/(tabs)/display',
+        pathname: '/budget/[budgetId]/(tabs)',
+        // pathname: '/budget/(tabs)/[budgetId]',
+        params: { budgetId },
+      });
+      // console.log(budgetId);
+    } catch (error) {
+      console.error('Failed to load budget: ', error);
+    }
+  }
+
   return (
-    <ScreenContainer noSafeArea padding={0}>
+    <ScreenContainer padding={0}>
       {/* user name */}
       <ScreenHeader
         showBack={false}
-        title={currentUser?.name ? `${currentUser.name}'s Budgets` : 'Your Budgets'}
+        title={
+          currentUser?.name ? `${currentUser.name.trim().split(' ')[0]}'s Budgets` : 'Your Budgets'
+        }
       />
       <ScreenContainer scroll="none" padding={0} style={styles.screen}>
         <View style={styles.screenContent}>
@@ -108,7 +125,9 @@ const Budget = () => {
                   budgetId={budget.id}
                   budget={budget}
                   expense={expense}
-                  onAddTransaction={() => goToCreateTransaction(budget.id)}
+                  onAddTransaction={goToCreateTransaction}
+                  isDefault={budget.id === defaultBudgetId}
+                  onPress={displayBudget}
                 />
               );
             })}

@@ -1,6 +1,6 @@
 import { colors } from '@/theme';
 import { Tabs } from 'expo-router';
-import { ChartLineIcon, HouseIcon, UserIcon, WalletIcon } from 'phosphor-react-native';
+import { GearIcon, HouseIcon, UserIcon, WalletIcon } from 'phosphor-react-native';
 import { Pressable } from 'react-native';
 
 export default function TabLayout() {
@@ -45,11 +45,11 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="display"
+        name="settings"
         options={{
-          title: 'Display',
+          title: 'Settings',
           tabBarIcon: ({ color, focused }) => (
-            <ChartLineIcon size={36} color={String(color)} weight={focused ? 'fill' : 'light'} />
+            <GearIcon size={36} color={String(color)} weight={focused ? 'fill' : 'light'} />
           ),
         }}
       />
