@@ -1,11 +1,6 @@
 import { colors } from '@/theme';
 import { Tabs, useRouter } from 'expo-router';
-import {
-  ArrowFatLineLeftIcon,
-  SlidersHorizontalIcon,
-  SquaresFourIcon,
-  StackIcon,
-} from 'phosphor-react-native';
+import { SlidersHorizontalIcon, SquaresFourIcon, StackIcon } from 'phosphor-react-native';
 import { Pressable } from 'react-native';
 
 export default function TabLayout() {
@@ -32,25 +27,6 @@ export default function TabLayout() {
         ),
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Back',
-          tabBarIcon: ({ color, focused }) => (
-            <ArrowFatLineLeftIcon
-              size={36}
-              color={String(color)}
-              weight={focused ? 'fill' : 'light'}
-            />
-          ),
-        }}
-        listeners={{
-          tabPress: (event) => {
-            event?.preventDefault();
-            router.dismissTo('/(tabs)/budget');
-          },
-        }}
-      />
       <Tabs.Screen
         name="budgetOverview"
         options={{
