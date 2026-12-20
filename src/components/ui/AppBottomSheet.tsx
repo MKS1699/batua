@@ -6,7 +6,7 @@ import BottomSheet, {
 import { ReactNode, RefObject } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 
-interface AppBottomSheetProps extends Omit<
+export interface AppBottomSheetProps extends Omit<
   BottomSheetProps,
   'children' | 'ref' | 'index' | 'onClose' | 'snapPoints'
 > {
